@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take the periodic XXZ spin chain with twist $\\kappa=1$ and anisotropy parameter $\\eta=i\\pi/3$, so $q=e^\\eta$ has order six. The natural numbers $L$, $M$ and $n$ denote the chain length, the number of down spins (magnons), and the number of roots at the chosen infinity. Admissibility requires even $L$, $1\\le M$, $2M\\le L$",
+      "id": "chain-and-sector",
+      "lean_fragment": "def HouJiangMiaoInfinityCount.Admissible (L M n : ℕ) : Prop :=\n  Even L ∧ 1 ≤ M ∧ 2 * M ≤ L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers $L$, $M$ and $n$ denote the chain length, the number of down spins (magnons), and the number of roots at the chosen infinity. Admissibility requires even $L$, $1\\le M$, $2M\\le L$, $1\\le n\\le 2$, $n\\le M$",
+      "id": "nonzero-infinity-root-count",
+      "lean_fragment": "1 ≤ n ∧ n ≤ 2 ∧ n ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L\\equiv 2(M-n)\\pmod{6}$. The two sign choices in (3.15) have the same admissible $n$ at this twist. Primitive states with infinite roots have them at just one of the two infinities.",
+      "id": "congruence-and-fixed-sign",
+      "lean_fragment": "(L : ℤ) ≡ 2 * ((M : ℤ) - n) [ZMOD 6]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nN(L,M,n)=\\binom{L}{M-n}-\\sum_{x=0}^{M-n-1}\\binom{L}{x}.\n$$\n\nThe sum is empty when $M=n$.",
+      "id": "integer-formula-and-empty-sum",
+      "lean_fragment": "(L.choose (M - n) : ℤ) - ∑ x ∈ Finset.range (M - n), (L.choose x : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a function $N\\colon\\mathbb{N}^{3}\\to\\mathbb{N}$ that satisfies the following equality in $\\mathbb{Z}$ for every admissible triple $(L,M,n)$?",
+      "id": "natural-valued-count-obligation",
+      "lean_fragment": "∃ N : ℕ → ℕ → ℕ → ℕ, ∀ L M n, HouJiangMiaoInfinityCount.Admissible L M n →\n    (N L M n : ℤ) = HouJiangMiaoInfinityCount.formula L M n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77b24b75be594f8d8f06c469690519b3141d1d93",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target captures a necessary condition for the proposed count at either fixed infinity sign. It requires a natural-valued count whose integer image agrees with (C.2) for every admissible triple.",
+      "credit": "Jue Hou, Yunfeng Jiang and Yuan Miao formulated the conjecture in Appendix C. Version 4 reports its failure and credits W. Zhang and H. Ma for identifying the numerical inconsistency. The pinned TrureTuring declaration certifies the formal counterexample.",
+      "motivation": "Appendix C uses the proposed counts at infinity to split primitive states into the regular sector and the two one-sided infinity sectors before generating descendant towers.",
+      "statement": "Appendix C proposes the following integer expression for the number of primitive states with $n$ Bethe roots at a chosen infinity, $+\\infty$ or $-\\infty$. Does there exist a function $N\\colon\\mathbb{N}^{3}\\to\\mathbb{N}$ that satisfies the following equality in $\\mathbb{Z}$ for every admissible triple $(L,M,n)$?\n\n$$\nN(L,M,n)=\\binom{L}{M-n}-\\sum_{x=0}^{M-n-1}\\binom{L}{x}.\n$$\n\nThe sum is empty when $M=n$. The conjectured count for either fixed sign would provide such a function.",
+      "title": "Hou–Jiang–Miao’s conjecture (C.2) on primitive-state counts with infinite Bethe roots"
+    },
+    "zh": {
+      "contribution": "冻结目标提取式 (C.2) 在任一固定无穷远符号下成立所必需的计数条件。它要求一个自然数值函数，使其整数像在每组允许参数下等于原式。",
+      "credit": "Jue Hou、Yunfeng Jiang 和 Yuan Miao 在附录 C 提出猜想。第 4 版报告猜想不成立，致谢将数值不一致的发现归给 W. Zhang 和 H. Ma。固定的 TrureTuring 声明认证形式化反例。",
+      "motivation": "附录 C 用所猜测的无穷远根计数将本原态分为有限根扇区、正无穷远扇区和负无穷远扇区，再构造后代态塔。",
+      "statement": "附录 C 用以下整数表达式预测含有 $n$ 个 Bethe 根位于所选无穷远处（$+\\infty$ 或 $-\\infty$）的本原态数。是否存在函数 $N\\colon\\mathbb{N}^{3}\\to\\mathbb{N}$，使得对每组满足假设的 $(L,M,n)$，下式在 $\\mathbb{Z}$ 中成立？\n\n$$\nN(L,M,n)=\\binom{L}{M-n}-\\sum_{x=0}^{M-n-1}\\binom{L}{x}.\n$$\n\n当 $M=n$ 时，和式为空。若猜想给出了任一固定符号下的正确计数，该计数便可给出这样的函数。",
+      "title": "Hou–Jiang–Miao 猜想 (C.2) 关于含无穷远 Bethe 根的本原态计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225820-9524-HouJiangMiaoInfiniteBetheRootPrimitiveCount",
+  "review_scope": {
+    "boundary_cases": "The regular n = 0 branch is outside the frozen scope. The endpoint 2M = L remains eligible, and M = n gives an empty sum. Triples without an admissible positive root count have no equality obligation.",
+    "correspondence": {
+      "conclusion": "For either fixed sign, the conjectured physical count would provide a natural-valued function with integer cast equal to the binomial coefficient minus the binomial prefix sum at every admissible triple.",
+      "correspondence": "The formal definitions implement precisely the admissible-domain count condition. The congruence encodes (3.15)–(3.17), the sign interpretation uses (3.19), and Finset.range (M − n) encodes the index bounds of (C.2).",
+      "definitions": "Section 2, equations (2.2)–(2.3), defines q and the root-of-unity parameters. Section 3.2 defines the sign-specific infinity counts in the additive variable, and Appendix C supplies the chain length, magnon count and finite-root count M − n.",
+      "hypotheses": "Appendix C assumes no twist, η = iπ/3, even length and M ≤ L/2. The nonzero root count lies between one and two, is at most M, and satisfies the congruence in §3.2.",
+      "reviewer": "site-review-QH522d3AbsKMPYgtXJoOhiSQ4xL3AvxGDOfpCpaGfW8",
+      "scope": "The review covers the positive necessary count condition for the admissible branch of (C.2) and its formal disproof. The no-solution zero count, the total counting algorithm and the half-filling observation (C.5) are separate source coordinates.",
+      "source_statement": "Appendix C, page 35, conjectures (C.2) for the primitive-state count at one fixed infinity when the positive root count is admissible. The paper specifies zero in the separate no-solution case."
+    },
+    "dependencies": "The frozen file imports Mathlib. The scope is supported by the original Appendix C conjecture, by v4 §2, §3.2 and Appendix C, and by the fixed upstream disproof for the specific arithmetic claim.",
+    "domains": "The quantified arguments and each count value are natural numbers. The target compares counts and the binomial expression in ℤ and uses integer congruence modulo six.",
+    "nonvacuity": "The fixed upstream file gives Admissible 26 11 1 at lines 39–43 and reuses this witness in result. It explicitly evaluates the expression to −346802 in that proof.",
+    "preparer": "site-publication-77b24b75be594f8d8f06c469690519b3141d1d93",
+    "reviewer": "site-review-QH522d3AbsKMPYgtXJoOhiSQ4xL3AvxGDOfpCpaGfW8",
+    "source_sha256": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566",
+    "target_digest": "76305a944ba3469c0bee55721d4358cc1b3eec696a13520256cd5b458171c079"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jue Hou",
+      "Yunfeng Jiang",
+      "Yuan Miao"
+    ],
+    "locator": "Appendix C, conjecture (C.2), p. 35, in arXiv:2310.14966v3 and v4. Nonzero infinite-root constraints are in §3.2, (3.15)–(3.17), p. 12. The separation of primitive and descendant cases is at (3.19), p. 13.",
+    "path": "README.md",
+    "prior_credit": "Hou, Jiang and Miao proposed (C.2) based on numerical results. In arXiv v4, footnote 6 reports that further numerical investigation found the conjecture false. The Acknowledgement credits W. Zhang and H. Ma for identifying a numerical inconsistency in (C.2). The fixed TrureTuring declaration refutes the natural-number count condition by certifying that (C.2) gives −346802 at the admissible triple (26, 11, 1).",
+    "revision": "77b24b75be594f8d8f06c469690519b3141d1d93",
+    "sha256": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566"
+  },
+  "source_digest": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566",
+  "sources": {
+    "README.md": {
+      "sha256": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The integer expression in Hou–Jiang–Miao's (C.2). -/\ndef HouJiangMiaoInfinityCount.formula (L M n : ℕ) : ℤ :=\n  (L.choose (M - n) : ℤ) - ∑ x ∈ Finset.range (M - n), (L.choose x : ℤ)\n\n/-- The nonzero infinite-root case at η = iπ/3 with no twist and even chain length. -/\ndef HouJiangMiaoInfinityCount.Admissible (L M n : ℕ) : Prop :=\n  Even L ∧ 1 ≤ M ∧ 2 * M ≤ L ∧ 1 ≤ n ∧ n ≤ 2 ∧ n ≤ M ∧\n    (L : ℤ) ≡ 2 * ((M : ℤ) - n) [ZMOD 6]\n\n/-- A necessary condition for (C.2) to give counts of primitive states. -/\ndef wishpool_target_prop : Prop :=\n  ∃ N : ℕ → ℕ → ℕ → ℕ, ∀ L M n, HouJiangMiaoInfinityCount.Admissible L M n →\n    (N L M n : ℤ) = HouJiangMiaoInfinityCount.formula L M n\n",
+    "state": "preparing",
+    "target_digest": "76305a944ba3469c0bee55721d4358cc1b3eec696a13520256cd5b458171c079"
+  },
+  "target_id": "proposition"
+}
