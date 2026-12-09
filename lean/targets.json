@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225820-9524-HouJiangMiaoInfiniteBetheRootPrimitiveCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Appendix C proposes the following integer expression for the number of primitive states with $n$ Bethe roots at a chosen infinity, $+\\infty$ or $-\\infty$. Does there exist a function $N\\colon\\mathbb{N}^{3}\\to\\mathbb{N}$ that satisfies the following equality in $\\mathbb{Z}$ for every admissible triple $(L,M,n)$?\n\n$$\nN(L,M,n)=\\binom{L}{M-n}-\\sum_{x=0}^{M-n-1}\\binom{L}{x}.\n$$\n\nThe sum is empty when $M=n$. The conjectured count for either fixed sign would provide such a function.",
+          "title": "Hou–Jiang–Miao’s conjecture (C.2) on primitive-state counts with infinite Bethe roots",
+          "value": "The conjecture supplies the infinite-root counts used in the recursive enumeration of primitive states. For the formula to count states, its integer value must be a natural number at every admissible triple."
+        },
+        "zh": {
+          "statement": "附录 C 用以下整数表达式预测含有 $n$ 个 Bethe 根位于所选无穷远处（$+\\infty$ 或 $-\\infty$）的本原态数。是否存在函数 $N\\colon\\mathbb{N}^{3}\\to\\mathbb{N}$，使得对每组满足假设的 $(L,M,n)$，下式在 $\\mathbb{Z}$ 中成立？\n\n$$\nN(L,M,n)=\\binom{L}{M-n}-\\sum_{x=0}^{M-n-1}\\binom{L}{x}.\n$$\n\n当 $M=n$ 时，和式为空。若猜想给出了任一固定符号下的正确计数，该计数便可给出这样的函数。",
+          "title": "Hou–Jiang–Miao 猜想 (C.2) 关于含无穷远 Bethe 根的本原态计数",
+          "value": "猜想为递推枚举本原态提供无穷远根的计数公式。该公式要能计数，在每组允许的参数下所得整数都必须是自然数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jue Hou",
+          "Yunfeng Jiang",
+          "Yuan Miao"
+        ],
+        "locator": "Appendix C, conjecture (C.2), p. 35, in arXiv:2310.14966v3 and v4. Nonzero infinite-root constraints are in §3.2, (3.15)–(3.17), p. 12. The separation of primitive and descendant cases is at (3.19), p. 13.",
+        "path": "README.md",
+        "prior_credit": "Hou, Jiang and Miao proposed (C.2) based on numerical results. In arXiv v4, footnote 6 reports that further numerical investigation found the conjecture false. The Acknowledgement credits W. Zhang and H. Ma for identifying a numerical inconsistency in (C.2). The fixed TrureTuring declaration refutes the natural-number count condition by certifying that (C.2) gives −346802 at the admissible triple (26, 11, 1).",
+        "revision": "77b24b75be594f8d8f06c469690519b3141d1d93",
+        "sha256": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566"
+      },
+      "state": "preparing",
+      "target_digest": "76305a944ba3469c0bee55721d4358cc1b3eec696a13520256cd5b458171c079"
+    }
+  }
 }
