@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The upper endpoint 2M = L is included. The vacuum M = 0 belongs to a separate case since it cannot contain an infinite root.",
+      "clause": "chain-and-sector",
+      "conclusion": "The opening conjuncts of Admissible express even chain length and the positive magnon range up to and including half filling.",
+      "definitions": "L is the chain length, M is the number of down spins, and n counts the roots at the chosen infinity. Section 2 defines q by q = exp(η).",
+      "dependencies": "The relation between q and η is from §2, equation (2.2), on page 5. The domain restrictions come from Appendix C on page 35.",
+      "hypotheses": "Appendix C fixes κ = 1, η = iπ/3 and even L, and restricts the primitive sector to M ≤ L/2. The positive root count forces M ≥ 1.",
+      "nonvacuity": "The fixed Lean source certifies the admissibility of (26, 11, 1), which lies in the even-chain positive magnon sector.",
+      "quantifiers": "L, M and n range over the natural numbers. The twist and anisotropy are fixed for every choice of the three arguments.",
+      "scope_and_credit": "Hou, Jiang and Miao fix this XXZ specialization in Appendix C. The Lean header records the fixed physical regime and the predicate expresses its arithmetic domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 0 is the regular branch. The allowed endpoints n = 1, n = 2 and n = M are included when the other hypotheses hold.",
+      "clause": "nonzero-infinity-root-count",
+      "conclusion": "Admissible explicitly enforces the positive multiplicity bound of two and ensures the finite-root count M − n is defined as a nonnegative count.",
+      "definitions": "Section 3.2 defines the two infinity counts in the additive Bethe-root variable. In this specialization the root-of-unity parameter ℓ₂ is 3.",
+      "dependencies": "Equation (2.3) identifies ℓ₂ for η = iπ/3. The nonzero branch and upper bound are stated in §3.2, and Appendix C gives M′ = M − n.",
+      "hypotheses": "The stated positive-infinity or negative-infinity branch has n ≥ 1. Equation (3.16) gives n ≤ ℓ₂ − 1, and the roots at infinity are among the M roots.",
+      "nonvacuity": "The fixed admissibility witness has one infinity root and eleven total roots, so the positive branch has instances.",
+      "quantifiers": "The quantified n ranges over natural numbers and is filtered by the three bounds inside Admissible.",
+      "scope_and_credit": "This clause concerns root multiplicities in the primitive infinite-root branch of the original Hou, Jiang and Miao conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equation (3.19) puts states with paired positive and negative infinity roots in the descendant branch. Equation (C.2) separately prescribes zero when there is no admissible solution.",
+      "clause": "congruence-and-fixed-sign",
+      "conclusion": "Either choice of sign in the exponent yields L ≡ 2(M − n) mod 6. Under (3.19), a primitive state can use either one-sided case.",
+      "definitions": "The equation q = exp(iπ/3) gives order six. Int.ModEq expresses equality of residue classes modulo six.",
+      "dependencies": "This clause uses the root order from §2 and equations (3.15)–(3.17) and (3.19) in §3.2. The proof assumes the resulting arithmetic domain.",
+      "hypotheses": "At κ = 1, equation (3.15) equates q raised to ±L with q raised to ±2(M − n), with the same sign on both exponents.",
+      "nonvacuity": "The fixed witness has L = 26 and M − n = 10, so the two congruence representatives differ by six.",
+      "quantifiers": "For either sign fixed once in the physical interpretation, the integer congruence restricts every triple in the same way.",
+      "scope_and_credit": "Hou, Jiang and Miao state the two separate signs in (3.19) and use their common admissible multiplicity in (C.2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When M = n, Finset.range 0 is empty and L.choose 0 equals one, so the formula at that boundary equals one.",
+      "clause": "integer-formula-and-empty-sum",
+      "conclusion": "The first binomial takes lower argument M − n and the sum takes lower argument x through M − n − 1, reproducing the right-hand side of (C.2).",
+      "definitions": "Nat.choose gives each binomial coefficient. The target casts each coefficient to ℤ and uses a sum and subtraction in ℤ.",
+      "dependencies": "The finite index range and binomial entries come directly from (C.2). The Lean expression uses Mathlib integer arithmetic and finite sums.",
+      "hypotheses": "The hypothesis n ≤ M makes natural subtraction M − n agree with the ordinary nonnegative difference in Appendix C.",
+      "nonvacuity": "The upstream witness has M − n = 10 and hence a nonempty sum with exactly the indices 0 through 9.",
+      "quantifiers": "For each admissible triple the finite sum ranges over natural x with 0 ≤ x < M − n.",
+      "scope_and_credit": "The right-hand side is the formula proposed by Hou, Jiang and Miao. Its negative value at the stated witness is certified by the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triples outside Admissible impose no equality. The zero-count case in the paper can be assigned zero when extending a candidate count to the total function.",
+      "clause": "natural-valued-count-obligation",
+      "conclusion": "The target asserts the positive necessary count condition for (C.2). Negating it refutes (C.2) because the physical count would satisfy this condition.",
+      "definitions": "Currying the count gives ℕ → ℕ → ℕ → ℕ. Its value is cast to ℤ before comparison with the integer expression.",
+      "dependencies": "Appendix C supplies the count interpretation. The formal bridge uses the nonnegativity of a natural number after casting to ℤ.",
+      "hypotheses": "The equality obligation is restricted by Admissible. A correct physical count for either one fixed sign would provide the required natural-valued function.",
+      "nonvacuity": "The domain contains the certified witness (26, 11, 1). The prescribed formula value there is −346802, incompatible with a natural number.",
+      "quantifiers": "One total natural-valued function is quantified existentially before the universal quantification over L, M and n.",
+      "scope_and_credit": "The v3 conjecture is due to Hou, Jiang and Miao. The v4 acknowledgement credits W. Zhang and H. Ma for the numerical inconsistency, and TrureTuring supplies the formal disproof of the count condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69aba5d76ab0703c87cea2ab58c1409d5525ea6e7d9a36943ddb172d9ede5a62",
+  "repository": "lean4human/L4H-20261209-225820-9524-HouJiangMiaoInfiniteBetheRootPrimitiveCount",
+  "reviewer_operation": "site-review-QH522d3AbsKMPYgtXJoOhiSQ4xL3AvxGDOfpCpaGfW8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the frozen manuscript’s model and sector, positive root multiplicity, common congruence for either fixed sign, exact integer formula including the empty sum, and existential count function constrained at every admissible triple. Appendix C page 35 and §3.2 pages 12–13 give those source conditions. The source’s separate zero-count branch imposes no equality on triples without an admissible positive root count in this necessary-condition target. A count for either fixed sign satisfying (C.2) gives the frozen proposition, so the negative witness certifies the disproof in the stated scope.",
+  "source_digest": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566",
+  "target_id": "proposition"
+}

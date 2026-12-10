@@ -24,6 +24,30 @@
           "value": "猜想为递推枚举本原态提供无穷远根的计数公式。该公式要能计数，在每组允许的参数下所得整数都必须是自然数。"
         }
       },
+      "review": {
+        "boundary_cases": "The regular n = 0 branch is outside the frozen scope. The endpoint 2M = L remains eligible, and M = n gives an empty sum. Triples without an admissible positive root count have no equality obligation.",
+        "correspondence": {
+          "conclusion": "For either fixed sign, the conjectured physical count would provide a natural-valued function with integer cast equal to the binomial coefficient minus the binomial prefix sum at every admissible triple.",
+          "correspondence": "The formal definitions implement precisely the admissible-domain count condition. The congruence encodes (3.15)–(3.17), the sign interpretation uses (3.19), and Finset.range (M − n) encodes the index bounds of (C.2).",
+          "definitions": "Section 2, equations (2.2)–(2.3), defines q and the root-of-unity parameters. Section 3.2 defines the sign-specific infinity counts in the additive variable, and Appendix C supplies the chain length, magnon count and finite-root count M − n.",
+          "hypotheses": "Appendix C assumes no twist, η = iπ/3, even length and M ≤ L/2. The nonzero root count lies between one and two, is at most M, and satisfies the congruence in §3.2.",
+          "reviewer": "site-review-QH522d3AbsKMPYgtXJoOhiSQ4xL3AvxGDOfpCpaGfW8",
+          "scope": "The review covers the positive necessary count condition for the admissible branch of (C.2) and its formal disproof. The no-solution zero count, the total counting algorithm and the half-filling observation (C.5) are separate source coordinates.",
+          "source_statement": "Appendix C, page 35, conjectures (C.2) for the primitive-state count at one fixed infinity when the positive root count is admissible. The paper specifies zero in the separate no-solution case."
+        },
+        "dependencies": "The frozen file imports Mathlib. The scope is supported by the original Appendix C conjecture, by v4 §2, §3.2 and Appendix C, and by the fixed upstream disproof for the specific arithmetic claim.",
+        "domains": "The quantified arguments and each count value are natural numbers. The target compares counts and the binomial expression in ℤ and uses integer congruence modulo six.",
+        "evidence": {
+          "audit_sha256": "61004ea590b185c6af7907ecb77ba4aac7fc6ad5faf7f3c6989bbbdb4973742c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69aba5d76ab0703c87cea2ab58c1409d5525ea6e7d9a36943ddb172d9ede5a62"
+        },
+        "nonvacuity": "The fixed upstream file gives Admissible 26 11 1 at lines 39–43 and reuses this witness in result. It explicitly evaluates the expression to −346802 in that proof.",
+        "preparer": "site-publication-77b24b75be594f8d8f06c469690519b3141d1d93",
+        "reviewer": "site-review-QH522d3AbsKMPYgtXJoOhiSQ4xL3AvxGDOfpCpaGfW8",
+        "source_sha256": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566",
+        "target_digest": "76305a944ba3469c0bee55721d4358cc1b3eec696a13520256cd5b458171c079"
+      },
       "source": {
         "authors": [
           "Jue Hou",
@@ -36,7 +60,7 @@
         "revision": "77b24b75be594f8d8f06c469690519b3141d1d93",
         "sha256": "205213d49ae796e08b4ca2e48e0bb12d9d353403d785eae653664d795bf9c566"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "76305a944ba3469c0bee55721d4358cc1b3eec696a13520256cd5b458171c079"
     }
   }
